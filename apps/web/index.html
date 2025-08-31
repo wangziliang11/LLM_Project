@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>多模型 AI Agent 控制台</title>
+    <link rel="stylesheet" href="/web/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>多模型 AI Agent 控制台</h1>
+      <p class="sub">文本拆分 + 文生图 + 图文拼装（本地演示版）</p>
+      <div id="debugBar" class="debugbar hidden">
+        <span>Chat Provider: <strong id="dbgProvider">-</strong></span>
+        <span id="dbgProviderFromResp" class="muted hidden">（最近一次：<span id="dbgProviderResp">-</span>）</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <label>故事文本</label>
+        <textarea id="inputText" rows="10" placeholder="请输入故事文本…"></textarea>
+
+        <div class="row">
+          <div class="col">
+            <label>风格</label>
+            <select id="style">
+              <option value="painterly">写意</option>
+              <option value="watercolor">水彩</option>
+              <option value="comic">漫画</option>
+              <option value="noir">黑白</option>
+              <option value="sketch">简笔画</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>要点数量</label>
+            <input id="maxBeats" type="number" min="1" max="20" value="6" />
+          </div>
+          <div class="col end">
+            <button id="runBtn">生成图文</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result" class="result hidden">
+        <h2>生成结果</h2>
+        <div id="article"></div>
+      </section>
+    </main>
+
+    <footer class="footer">© 2025 Multi-Model AI Agent Demo</footer>
+
+    <script src="/web/app.js"></script>
+  </body>
+</html>

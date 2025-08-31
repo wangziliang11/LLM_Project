@@ -1,0 +1,23 @@
+defaults:
+  # SiliconFlow 配置（直接在此处设置）
+  siliconflow_base_url: https://api.siliconflow.cn/v1
+  siliconflow_image_model: Kwai-Kolors/Kolors
+  siliconflow_chat_model: Qwen/Qwen3-14B
+  siliconflow_api_key: "${PUT_YOUR_SILICONFLOW_KEY_HERE}"  # 直接写入或使用外部注入工具替换
+
+  # Ollama（如需本地推理，可在此处配置；为空则不启用）
+  ollama_base_url: ""  # 例如 http://localhost:11434
+  ollama_chat_model: llama3.2
+  ollama_vision_model: llama3.2-vision
+
+models:
+  - name: siliconflow-kolors
+    provider: siliconflow
+    capabilities: [image]
+    model: Kwai-Kolors/Kolors
+    base_url: https://api.siliconflow.cn/v1
+    api_key: "${PUT_YOUR_SILICONFLOW_KEY_HERE}"
+  - name: ollama-qwen2
+    provider: ollama
+    capabilities: [chat]
+    model: qwen2.5:latest

@@ -1,0 +1,13 @@
+tasks:
+  text.split_summary:
+    - qwen-turbo
+    - doubao-pro
+    - openai-gpt-4o
+    - ollama-qwen2
+  image.generate:
+    - siliconflow-sd
+    - openai-gpt-4o
+  video.text_to_video:
+    - providerA
+  video.images_to_video:
+    - providerB
